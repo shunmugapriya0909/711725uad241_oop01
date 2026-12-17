@@ -4,6 +4,10 @@ class Book:
         self.author = author
         self._copies = copies
 
+    @property
+    def available(self):
+        return self._copies
+
     def borrow(self):
         if self._copies > 0:
             self._copies -= 1
@@ -12,10 +16,6 @@ class Book:
 
     def give_back(self):
         self._copies += 1
-
-    @property
-    def available(self):
-        return self._copies
 
     def describe(self):
         return f"{self.title} by {self.author} ({self.available} available)"
